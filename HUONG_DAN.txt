@@ -1,0 +1,33 @@
+﻿TỔNG HỢP BÁO CÁO PHỔ CẬP GIÁO DỤC
+
+CÁCH CHẠY
+- Dùng file TongHopPCGD.exe (Windows 10 hoặc 11, 64-bit): bấm đúp là chạy, không cần cài gì. Lần đầu Windows có thể báo "Windows protected your PC": bấm "More info" rồi "Run anyway".
+- Dùng mã nguồn: cài Python 3.9 trở lên từ https://www.python.org/downloads/ (đánh dấu ô "Add python.exe to PATH"), rồi bấm đúp chay_app.bat. Lần đầu cần mạng để tải thư viện.
+
+SOẠN BIỂU CÔNG AN TỪ CÁC FILE PCGD
+1. Bấm "Thêm file…", chọn các file danh sách đối tượng phổ cập (mỗi năm sinh một file).
+2. Lọc theo Phường/Xã, Thôn/khối, Trường nếu cần. Mỗi ô chọn được nhiều mục.
+3. Xem mục "Đã sửa" và "Cần kiểm tra". Gõ họ tên hiệu trưởng ở góc dưới bên phải.
+4. Bấm "Soạn biểu công an…". Mỗi độ tuổi một sheet, mỗi phường/xã một file.
+
+APP KIỂM TRA VÀ SỬA NHỮNG GÌ
+Số định danh có 12 chữ số: 3 số mã nơi khai sinh, 1 số thế kỷ và giới tính, 2 số cuối năm sinh, 6 số thứ tự. App dựa vào đó và vào chính các file đã thêm.
+- Tự sửa giới tính khi số định danh hợp lệ và không trái với họ tên.
+- Tự bỏ phần ghi chú trong ngoặc ở họ tên.
+- Chỉ báo, không tự sửa: số định danh sai mã nơi khai sinh, sai thế kỷ, sai năm sinh; số thứ tự lớn bất thường; số trái với giới tính và họ tên; số trùng; trẻ trùng họ tên và ngày sinh; họ tên có thể gõ sai; thiếu dân tộc.
+- Số định danh còn thiếu hoặc sai không suy ra được, phải tra giấy khai sinh. Trong biểu công an, các trẻ này có ghi chú.
+- App không sửa file gốc. Mọi chỗ đã sửa nằm ở sheet "Đã sửa" của Báo cáo tổng hợp.
+
+CHỨC NĂNG KHÁC
+- Báo cáo tổng hợp: số liệu theo phường/xã, thôn, trường, dân tộc; danh sách gộp; các dòng cần kiểm tra và đã sửa.
+- So sánh với biểu công an: tìm trẻ thiếu, trẻ lệch thông tin. Biểu công an chỉ để so sánh, app không lấy số từ đó. Nếu biểu đã được công an xác nhận, bạn có thể đánh dấu ô "Lấy thêm số định danh còn thiếu…".
+- Cập nhật: khi có bản mới, app hiện nút ở góc trên bên trái. Bấm vào là app tự tải và mở lại.
+
+QUY ƯỚC
+- App tìm cột theo tên tiêu đề, tên file đặt thế nào cũng được. File .xls cũ cần lưu lại thành .xlsx.
+- Phường/xã lấy từ dòng "Phường/Xã:" ở đầu mỗi file PCGD. Cột nơi thường trú trong biểu công an cũng lấy từ đó, nên trẻ tạm trú phải sửa tay.
+- Số định danh 000000000000 được coi là chưa có số.
+- Tuổi = năm bắt đầu năm học trừ năm sinh. Trẻ dưới 2 tuổi ghép vào sheet 2 TUỔI.
+- Tên phường/xã chưa ghi rõ loại thì app chỉ tự thêm chữ "Phường"/"Xã" với tỉnh Lạng Sơn.
+
+App chạy trên máy của bạn và không gửi dữ liệu trẻ đi đâu. App chỉ kết nối mạng tới GitHub để tìm bản mới.

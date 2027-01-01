@@ -1,0 +1,9 @@
+# Không bao giờ đưa dữ liệu trẻ lên kho
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+/mau/
+/build/
+/dist/
+__pycache__/

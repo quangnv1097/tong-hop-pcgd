@@ -1,0 +1,51 @@
+# Mỗi lần đẩy mã: kiểm thử, đóng gói và chạy thử file .exe trên Windows.
+# Khi đẩy thẻ v1.2.3: phát hành bản đó, app của khách sẽ báo có bản mới.
+name: Đóng gói
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt "pyinstaller>=6.10,<7"
+      - name: Kiểm thử
+        run: python -m unittest discover -s tests -v
+      - name: Đóng gói
+        run: python dong_goi.py
+      - name: Chạy thử file .exe với dữ liệu giả
+        run: |
+          python tests/tao_mau.py mau
+          python tests/thu_exe.py dist/TongHopPCGD.exe mau
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TongHopPCGD
+          path: |
+            dist/TongHopPCGD.exe
+            dist/phien_ban.json
+          retention-days: 7
+      - name: Phát hành
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pb=$(python -c "import dong_goi; print(dong_goi.phien_ban())")
+          test "$GITHUB_REF_NAME" = "v$pb" || { echo "Thẻ $GITHUB_REF_NAME khác PHIEN_BAN $pb trong app.py"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" dist/TongHopPCGD.exe dist/phien_ban.json \
+            --title "Bản $pb" --notes-file dist/ghi_chu.md --verify-tag
