@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent
@@ -45,6 +46,7 @@ def main():
         {"phien_ban": pb, "sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "ghi_chu": chu},
         ensure_ascii=False, indent=1), "utf-8")
     (GOC / "dist" / "ghi_chu.md").write_text(chu + "\n", "utf-8")
+    sys.stdout.reconfigure(errors="replace")  # cửa sổ lệnh Windows có thể không in được tiếng Việt
     print(f"Xong bản {pb}: {exe}")
 
 

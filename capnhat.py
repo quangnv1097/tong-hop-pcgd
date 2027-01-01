@@ -81,7 +81,7 @@ def tai_ve(ban: BanMoi, exe: Path, tien_do=lambda phan_tram: None) -> Path:
     return moi
 
 
-def thay_va_mo_lai(exe: Path, moi: Path) -> None:
+def thay_va_mo_lai(exe: Path, moi: Path) -> subprocess.Popen:
     """Đổi chỗ bản mới và bản đang chạy rồi mở bản mới. Windows cho đổi tên file .exe đang chạy."""
     cu = exe.with_name(f"{exe.stem}.cu")
     xoa(cu)
@@ -91,7 +91,7 @@ def thay_va_mo_lai(exe: Path, moi: Path) -> None:
     except OSError:
         os.replace(cu, exe)
         raise
-    subprocess.Popen([str(exe)], env=_moi_truong(), close_fds=True)
+    return subprocess.Popen([str(exe)], env=_moi_truong(), close_fds=True)
 
 
 def don_dep(exe: Path) -> None:

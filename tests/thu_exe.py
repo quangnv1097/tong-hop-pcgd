@@ -29,14 +29,21 @@ time.sleep(8)
 assert dang_mo.poll() is None, "app tự thoát"
 moi = exe.with_name(f"{exe.stem}.moi.exe")
 shutil.copy(goc, moi)
-mo_lai = []
-that = subprocess.Popen
-cn.subprocess.Popen = lambda *a, **k: mo_lai.append(that(*a, **k))
-cn.thay_va_mo_lai(exe, moi)
-dang_mo.kill() if sys.platform != "win32" else subprocess.run(["taskkill", "/T", "/F", "/PID", str(dang_mo.pid)])
+mo_lai = cn.thay_va_mo_lai(exe, moi)
+
+
+def dong(tt):
+    """File .exe một tệp gồm hai tiến trình, phải đóng cả hai."""
+    if sys.platform == "win32":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(tt.pid)], check=True)
+    else:
+        tt.kill()
+
+
+dong(dang_mo)
 time.sleep(10)
-assert mo_lai[0].poll() is None, "bản mới không mở được"
+assert mo_lai.poll() is None, "bản mới không mở được"
 con = sorted(p.name for p in d.iterdir())
-subprocess.run(["taskkill", "/T", "/F", "/PID", str(mo_lai[0].pid)]) if sys.platform == "win32" else mo_lai[0].kill()
+dong(mo_lai)
 assert con == sorted([exe.name, ra.name]), f"còn sót file: {con}"
 print("thay bản khi app đang mở: bản mới chạy, bản cũ đã được xoá")
