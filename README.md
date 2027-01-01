@@ -11,7 +11,8 @@ Cách dùng: xem [HUONG_DAN.txt](HUONG_DAN.txt).
 
 1. Sửa mã, tăng `PHIEN_BAN` trong `app.py`, thêm mục cùng số vào `THAY_DOI.md`.
 2. Đẩy lên nhánh `main`, chờ GitHub Actions báo xanh.
-3. Tạo thẻ cùng số: `git tag v1.2.0 && git push origin v1.2.0`.
+3. Mở [Actions, mục Đóng gói](https://github.com/quangnv1097/tong-hop-pcgd/actions/workflows/dong-goi.yml),
+   bấm **Run workflow**.
 
 GitHub tự đóng gói trên Windows, chạy thử rồi phát hành. App của khách sẽ hiện nút "Có bản mới".
 
