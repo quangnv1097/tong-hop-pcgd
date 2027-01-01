@@ -9,13 +9,13 @@ import traceback
 import webbrowser
 from collections import Counter
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, font, messagebox, ttk
 
 import capnhat as cn
 import tonghop as th
 
 TEN_APP = "Tổng hợp báo cáo PCGD"
-PHIEN_BAN = "1.1.1"
+PHIEN_BAN = "1.1.2"
 LOAI_EXCEL = [("File Excel", "*.xlsx *.xlsm")]
 TOI_DA_DONG = 5000  # số dòng tối đa vẽ trên màn hình, file xuất ra luôn đủ
 NHOM = {
@@ -123,6 +123,27 @@ class OChon(ttk.Frame):
         self.cua_so, self.bam, self.tim = w, bam, tim
 
 
+def chu_dam(co):
+    """Phông chữ của hệ thống, in đậm. Gọi theo bộ ("TkDefaultFont", cỡ) thì Windows thay bằng Arial."""
+    f = font.nametofont("TkDefaultFont").copy()
+    f.config(size=co, weight="bold")
+    return f
+
+
+class NutXuat(tk.Button):
+    """Nút to, nền xanh. Giao diện Windows không cho đổi màu nền của ttk.Button nên dùng tk.Button."""
+
+    NEN, RE_CHUOT, NHAN = "#1f6f54", "#2a8a69", "#17553f"
+
+    def __init__(self, cha, ten, lenh):
+        self.phong = chu_dam(12)  # phải giữ lại, mất biến là Tk xoá phông
+        super().__init__(cha, text=ten, command=lenh, font=self.phong, fg="white", bg=self.NEN,
+                         activeforeground="white", activebackground=self.NHAN, relief="flat", bd=0,
+                         padx=20, pady=10, cursor="hand2")
+        self.bind("<Enter>", lambda e: self.config(bg=self.RE_CHUOT), add="+")
+        self.bind("<Leave>", lambda e: self.config(bg=self.NEN), add="+")
+
+
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -135,7 +156,6 @@ class App(tk.Tk):
         self.tat_ca = []  # trẻ trong các file PCGD, đã điền số nếu có biểu công an
         self.da_loc = []
         ttk.Style(self).configure("Treeview", rowheight=24)
-        ttk.Style(self).configure("Chinh.TButton", padding=(10, 6))
         self._tao_dau()
         self._tao_file()
         self._tao_loc()
@@ -185,7 +205,8 @@ class App(tk.Tk):
     def _tao_bang(self):
         k = ttk.Frame(self)
         k.pack(fill="both", expand=True, padx=10, pady=4)
-        self.tom_tat = ttk.Label(k, font=("TkDefaultFont", 11, "bold"))
+        self.phong_tom_tat = chu_dam(11)
+        self.tom_tat = ttk.Label(k, font=self.phong_tom_tat)
         self.tom_tat.pack(anchor="w", pady=(2, 4))
         self.the = ttk.Notebook(k)
         self.the.pack(fill="both", expand=True)
@@ -216,7 +237,7 @@ class App(tk.Tk):
         for ten, lenh in (("Soạn biểu công an…", self.xuat_bieu),
                           ("Báo cáo tổng hợp…", self.xuat_tong_hop),
                           ("So sánh với biểu công an…", self.so_sanh)):
-            ttk.Button(k, text=ten, command=lenh, style="Chinh.TButton").pack(side="left", padx=(0, 8))
+            NutXuat(k, ten, lenh).pack(side="left", padx=(0, 10))
         self.nguoi_ky = tk.StringVar()
         ttk.Entry(k, textvariable=self.nguoi_ky, width=26).pack(side="right")
         ttk.Label(k, text="Hiệu trưởng ký biểu công an:").pack(side="right", padx=6)

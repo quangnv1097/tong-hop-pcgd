@@ -1,5 +1,8 @@
 # Các bản phát hành
 
+## 1.1.2
+- Các nút xuất file Excel to hơn, nền xanh, dễ nhìn thấy.
+
 ## 1.1.1
 - Nút "Kiểm tra cập nhật" nói rõ lý do khi chưa kiểm tra được: chưa có bản phát hành, trang tải gặp sự cố hay mất mạng.
 
