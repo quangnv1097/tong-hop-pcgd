@@ -15,7 +15,7 @@ import capnhat as cn
 import tonghop as th
 
 TEN_APP = "Tổng hợp báo cáo PCGD"
-PHIEN_BAN = "1.1.0"
+PHIEN_BAN = "1.1.1"
 LOAI_EXCEL = [("File Excel", "*.xlsx *.xlsm")]
 TOI_DA_DONG = 5000  # số dòng tối đa vẽ trên màn hình, file xuất ra luôn đủ
 NHOM = {
@@ -480,7 +480,8 @@ class App(tk.Tk):
                 if not im_lang:
                     self.cap_nhat_app()
             elif not im_lang and loi:
-                messagebox.showwarning(TEN_APP, f"Chưa kiểm tra được bản mới. Hãy xem lại kết nối mạng.\n\n({loi})")
+                messagebox.showwarning(TEN_APP, str(loi) if isinstance(loi, cn.LoiCapNhat)
+                                       else f"Chưa kiểm tra được bản mới ({loi}).")
             elif not im_lang:
                 messagebox.showinfo(TEN_APP, f"Bạn đang dùng bản mới nhất ({PHIEN_BAN}).")
 

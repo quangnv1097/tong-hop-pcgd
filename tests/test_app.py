@@ -104,6 +104,12 @@ class CapNhat(unittest.TestCase):
         self.assertIsNone(cn.tim_ban_moi("1.10.0"))
         self.assertIsNone(cn.tim_ban_moi("2.0"))
 
+    def test_noi_ro_ly_do_khi_khong_kiem_tra_duoc(self):
+        trang = cn.TRANG
+        for dia_chi, loi in ((f"{trang}/khong-co", "Chưa có bản nào"), ("http://127.0.0.1:1", "Không kết nối được")):
+            with mock.patch.object(cn, "TRANG", dia_chi), self.assertRaisesRegex(cn.LoiCapNhat, loi):
+                cn.tim_ban_moi("1.0")
+
     def test_tai_va_thay(self):
         with mock.patch.object(cn.subprocess, "run", return_value=mock.Mock(returncode=0)):
             moi = cn.tai_ve(cn.tim_ban_moi("1.0"), self.exe)

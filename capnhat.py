@@ -12,6 +12,7 @@ import re
 import ssl
 import subprocess
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -48,8 +49,16 @@ def _mo(url: str):
 
 
 def tim_ban_moi(dang_dung: str) -> BanMoi | None:
-    with _mo(f"{TRANG}/latest/download/phien_ban.json") as r:
-        tt = json.loads(r.read(65536).decode("utf-8"))
+    try:
+        with _mo(f"{TRANG}/latest/download/phien_ban.json") as r:
+            tt = json.loads(r.read(65536).decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            raise LoiCapNhat("Chưa có bản nào được phát hành công khai, nên chưa có gì để cập nhật. "
+                             "Bạn vẫn dùng app bình thường.") from e
+        raise LoiCapNhat(f"Trang tải đang gặp sự cố (lỗi {e.code}). Hãy thử lại sau.") from e
+    except OSError as e:
+        raise LoiCapNhat(f"Không kết nối được tới GitHub. Hãy xem lại mạng rồi thử lại.\n\n({e})") from e
     ban = BanMoi(str(tt["phien_ban"]), str(tt["sha256"]).lower(), str(tt.get("ghi_chu", "")))
     if not re.fullmatch(r"\d+(\.\d+){1,3}", ban.phien_ban) or not re.fullmatch(r"[0-9a-f]{64}", ban.sha256):
         raise LoiCapNhat("Thông tin bản mới không đúng định dạng.")
